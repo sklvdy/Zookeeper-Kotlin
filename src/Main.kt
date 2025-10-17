@@ -126,12 +126,16 @@ fun main() {
     )
     val scanner = Scanner(System.`in`)
     print("Please enter the number of the habitat you would like to view: >")
-    var n: Int = scanner.nextInt()
-    if (n < 0 || n > 5) {
-        println("No animal with this number was found.")
-    } else {
-        println(animals[n])
+    var n: String = scanner.next()
+    while (n != "exit") {
+        if (n.toInt() < 0 || n.toInt() > 5) {
+            println("No animal with this number was found.")
+        } else {
+            println(animals[n.toInt()])
+        }
+        print("Please enter the number of the habitat you would like to view: >")
+        n = scanner.next()
     }
+    println("See you later!")
     scanner.close()
-    println("\nYou've reached the end of the program. To check another habitat, please restart the watcher.")
 }
